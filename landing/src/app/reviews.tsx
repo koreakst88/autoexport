@@ -16,7 +16,7 @@ export default function Reviews() {
         </div>
 
         <div className="reviews-grid">
-          {clientReviews.map(({ project, category, quote, href, voice }) => (
+          {clientReviews.map(({ project, category, quote, href, voice }, index) => (
             <figure className="review-card" key={quote}>
               <figcaption className="review-head">
                 <div>
@@ -34,7 +34,7 @@ export default function Reviews() {
                 </a>}
               </figcaption>
 
-              <blockquote className="review-quote">«{quote}»</blockquote>
+              {quote ? <blockquote className="review-quote">«{quote}»</blockquote> : null}
 
               {voice ? (
                 <div className="review-voice">
@@ -44,9 +44,15 @@ export default function Reviews() {
                     preload="none"
                     aria-label="Голосовое сообщение по проекту Честный пригон"
                   >
-                    <source src="/reviews/chestny-prigon.m4a" type="audio/mp4" />
-                    <source src="/reviews/chestny-prigon.ogg" type="audio/ogg" />
-                    <a href="/reviews/chestny-prigon.m4a">Открыть аудиозапись</a>
+                    {index === 1 ? (
+                      <source src="/reviews/chestny-prigon-followup.ogg" type="audio/ogg; codecs=opus" />
+                    ) : (
+                      <>
+                        <source src="/reviews/chestny-prigon.m4a" type="audio/mp4" />
+                        <source src="/reviews/chestny-prigon.ogg" type="audio/ogg" />
+                      </>
+                    )}
+                    <a href={index === 1 ? "/reviews/chestny-prigon-followup.ogg" : "/reviews/chestny-prigon.m4a"}>Открыть аудиозапись</a>
                   </audio>
                 </div>
               ) : null}

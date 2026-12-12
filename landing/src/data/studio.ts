@@ -291,6 +291,13 @@ export const clientReviews: readonly ClientReview[] = [
     voice: true,
   },
   {
+    project: "Честный пригон",
+    category: "Голосовой отзыв",
+    quote: "",
+    href: "https://chestnyprigon.com",
+    voice: true,
+  },
+  {
     project: "TimTour",
     category: "Telegram-приложение для туризма",
     quote: "Жень, я всё посмотрела. Большое спасибо, очень всё круто!",
