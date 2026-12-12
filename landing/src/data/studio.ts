@@ -310,6 +310,12 @@ export const clientReviews: readonly ClientReview[] = [
     href: "https://brils.kr",
   },
   {
+    project: "Студия красоты",
+    category: "Telegram-приложение для салона красоты",
+    quote: "Спасибо Вам огромное 🙏 Буду Вас рекомендовать!",
+    href: "https://t.me/shine_beauty_bot",
+  },
+  {
     project: "TimTour",
     category: "Перед переносом приложения на бота клиента",
     quote: "Всё отлично. […] Спасибо большое вам!",
