@@ -1,40 +1,359 @@
-import ProductShowcase from "./product-showcase";
-import Motion from "./motion";
+import Link from "next/link";
+import {
+  automotiveProducts,
+  automotiveWebCases,
+  catalogSources,
+  nicheProjects,
+  CONTACT_PHONE,
+  CONTACT_PHONE_DISPLAY,
+  WHATSAPP_CONTACT,
+  WHATSAPP_NUMBER,
+  TELEGRAM_CONTACT,
+  TELEGRAM_CHANNEL,
+  INSTAGRAM_CONTACT,
+  TIKTOK_CONTACT,
+  MAX_CONTACT,
+} from "../data/studio";
+import { ArrowUpRight, TelegramIcon, WhatsAppIcon, InstagramIcon, TikTokIcon, MaxIcon } from "./icons";
 import LeadForm from "./lead-form";
+import Reviews from "./reviews";
+import SiteFooter from "./site-footer";
+import SiteHeader from "./site-header";
+
+const telegramApps = nicheProjects.filter((item) => item.kind === "telegram");
+const brilsCase = nicheProjects.find((item) => item.id === "brils");
 
 export default function Home() {
-  return <main>
-    <Motion/>
-    <header className="site-header">
-      <a className="brand" href="#top" aria-label="Koredigital — на главную"><img src="/koredigital-logo.svg" alt="Koredigital" /></a>
-      <nav aria-label="Основная навигация"><a href="#case">Продукты</a><a href="#china">Источники авто</a></nav>
-      <a className="header-cta" href="https://t.me/koreakim88" data-metrica-goal="telegram_contact_open" target="_blank" rel="noopener noreferrer" aria-label="Обсудить проект в Telegram">
-        <svg className="header-cta-telegram" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.5 18.2 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.6 13.6.7 12c-1.1-.3-1.1-1 .2-1.5L20 3c.9-.3 1.6.2 1.4.5Z"/></svg>
-        <span>Обсудить проект</span><span className="header-cta-arrow" aria-hidden="true">↗</span>
-      </a>
-    </header>
+  return (
+    <div id="top" className="page-shell">
+      <SiteHeader />
 
-    <section className="hero" id="top">
-      <div className="hero-copy">
-        <p className="eyebrow"><span className="eyebrow-dot"/> ДЛЯ АВТОДИЛЕРОВ И КОМПАНИЙ ПО АВТОИМПОРТУ</p>
-        <h1><span>Цифровая платформа</span><span>для вашего</span><span><em>автобизнеса.</em></span></h1>
-        <p className="hero-lead">Разрабатываем сайты, каталоги автомобилей и Telegram-приложения с расчётом стоимости доставки до РФ — под ваш бренд и процессы.</p>
-        <div className="hero-actions"><a className="button" href="#contact">Обсудить разработку <span>↗</span></a><a className="text-link" href="#case">Посмотреть продукты <span>↓</span></a></div>
-        <ol className="hero-journey" aria-label="Путь клиента"><li><span>01</span>Выбрать авто</li><li><span>02</span>Рассчитать стоимость</li><li><span>03</span>Обратиться в Telegram</li></ol><div className="hero-note"><span className="note-mark">↗</span><span>От поиска автомобиля<br/>до обращения клиента</span></div>
-      </div>
-      <div className="hero-visual" aria-label="Реальные экраны каталога и Telegram Mini App AutoExport">
-        <div className="hero-halo"/><div className="orbital orbital-one"/><div className="orbital orbital-two"/><span className="scene-coordinate">KOREDIGITAL / РАЗРАБОТКА</span><div className="visual-label"><span/> ПРОДУКТЫ AUTOEXPORT <b>01 — 06</b></div><div className="browser-mockup"><div className="browser-chrome"><span/><span/><span/><b>autoexport-showcase.vercel.app</b><i>•••</i></div><img src="/mockups/autoexport-catalog-desktop.png" alt="Каталог AutoExport с реальными фотографиями автомобилей"/></div>
-        <div className="phone-mockup"><img src="/mockups/autoexport-miniapp-mobile.png" alt="Мобильное приложение AutoExport с реальными фотографиями автомобилей"/></div>
-        <p className="visual-caption">Реальные экраны демо · цены и наличие могут устареть</p>
-      </div>
-    </section>
+      <main id="main-content">
+        {/* 1. Distilled Product Developer Hero */}
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <h1 id="hero-title">
+                Разрабатываю сайты, Telegram-приложения и&nbsp;цифровые продукты
+              </h1>
+              <p className="hero-lead">
+                Делаю коммерческие сайты, Telegram-приложения и&nbsp;развиваю
+                собственные продукты. Для&nbsp;автобизнеса подключаю зарубежные
+                каталоги даже к&nbsp;уже работающим сайтам.
+              </p>
 
-    <div className="hero-index"><span>01 / РАЗРАБОТКА ДЛЯ АВТОБИЗНЕСА</span><span>Веб-платформы · Telegram · Автоматизация</span><a href="#case">ИССЛЕДОВАТЬ ПРОДУКТЫ ↓</a></div>
-    <ProductShowcase/>
-    <section className="atelier"><div className="atelier-top"><span>KOREDIGITAL / ИНДИВИДУАЛЬНАЯ РАЗРАБОТКА</span><span>02 / ВАШ БИЗНЕС</span></div><h2>Ваш бренд.<br/>Ваша логика расчёта.<br/><em>Ваш сервис.</em></h2><div className="atelier-bottom"><p>Настраиваем внешний вид, источники автомобилей, формулы стоимости и путь обращения клиента под вашу компанию.</p><a href="#contact" aria-label="Обсудить индивидуальную разработку">Обсудить платформу <span aria-hidden="true">↗</span></a></div><div className="atelier-tags"><span>Фирменный стиль</span><span>Источники данных</span><span>Логика расчёта</span><span>Интеграции</span></div></section>
+              <div className="hero-actions">
+                <a className="btn btn-primary" href="#contact">
+                  <span>Обсудить проект</span>
+                  <ArrowUpRight />
+                </a>
+                <Link className="btn btn-secondary" href="/projects">
+                  <span>Смотреть проекты</span>
+                  <ArrowUpRight />
+                </Link>
+              </div>
+            </div>
 
-    <section className="contact-section" id="contact"><div className="contact-orb"/><div className="contact-layout"><div className="contact-copy"><p className="eyebrow">ЕСТЬ ЗАДАЧА ДЛЯ АВТОБИЗНЕСА?</p><h2>Давайте обсудим<br/><em>ваш проект.</em></h2><p>Расскажите, что нужно вашему автосалону: сайт, расчёт стоимости, Telegram-инструмент или поиск автомобилей.</p></div><LeadForm/></div></section>
+            <div className="hero-showcase" aria-label="Примеры реализованных проектов">
+              <div className="hero-browser">
+                <div className="browser-bar" aria-hidden="true">
+                  <span className="browser-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="browser-url" translate="no">
+                    chestnyprigon.com
+                  </span>
+                </div>
+                <img
+                  src="/work/chestnyprigon.png"
+                  alt="Проект — сайт Честный пригон"
+                  width={1440}
+                  height={900}
+                  fetchPriority="high"
+                />
+              </div>
 
-    <footer><a className="footer-brand" href="#top"><img src="/koredigital-mark.svg" alt=""/>Koredigital</a><span>Цифровые решения для автомобильного бизнеса</span><a href="#top">Наверх ↑</a><span>© 2026 Koredigital</span></footer>
-  </main>;
+              <div className="hero-phone">
+                <img
+                  src="/mockups/telegram-clean/autoexport-radar.png"
+                  alt="Telegram-приложение AutoExport Radar"
+                  width={354}
+                  height={711}
+                  fetchPriority="high"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Automotive Direction Preview -> /auto */}
+        <section className="section section-compact" aria-labelledby="home-auto-title">
+          <div className="container">
+            <div className="section-head">
+              <div className="section-head-copy">
+                <h2 id="home-auto-title">Автобизнес и&nbsp;продукты AutoExport</h2>
+              </div>
+              <Link className="text-action" href="/auto">
+                <span>Весь раздел «Автобизнес»</span>
+                <ArrowUpRight />
+              </Link>
+            </div>
+
+            <div className="auto-web-grid">
+              {automotiveWebCases.map((item) => (
+                <a
+                  key={item.id}
+                  className="case-card case-card-link"
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="mockup-stage mockup-stage-browser">
+                    <div className="browser-frame">
+                      <div className="browser-bar" aria-hidden="true">
+                        <span className="browser-dots">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                        <span className="browser-url" translate="no">
+                          {item.domain}
+                        </span>
+                      </div>
+                      <img
+                        src={item.image}
+                        alt={`Сайт ${item.name}`}
+                        width={item.width}
+                        height={item.height}
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                  <div className="case-body case-body-compact">
+                    <div className="case-meta">
+                      <span className="meta-niche">{item.niche}</span>
+                      <span className="meta-format">{item.region}</span>
+                    </div>
+                    <div className="case-title-row">
+                      <h3 translate="no">{item.name}</h3>
+                      <ArrowUpRight className="case-arrow" />
+                    </div>
+                    <p>{item.summary}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <div className="products-strip" aria-label="Собственные продукты KoreDigital">
+              {automotiveProducts.map((product) => (
+                <a
+                  key={product.id}
+                  className="product-pill-card"
+                  href={product.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-metrica-goal={product.metricaGoal}
+                >
+                  <div>
+                    <span className="meta-format">{product.format}</span>
+                    <strong translate="no">{product.name}</strong>
+                  </div>
+                  <ArrowUpRight />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Compact Dark Band: Catalog Integration */}
+        <section
+          id="integrations"
+          className="section section-compact integrations-band"
+          aria-labelledby="integrations-title"
+        >
+          <div className="container integrations-layout">
+            <div className="integrations-intro">
+              <h2 id="integrations-title">
+                Уже есть сайт? Подключу каталоги без&nbsp;переделки
+              </h2>
+              <p className="integrations-lead">
+                Не нужно платить за&nbsp;новый сайт&nbsp;— встрою зарубежные базы
+                с&nbsp;переводом на&nbsp;русский, фильтрами и&nbsp;вашей формулой расчёта.
+              </p>
+              <div className="integrations-actions">
+                <a className="btn btn-light" href="#contact">
+                  <span>Подключить каталог</span>
+                  <ArrowUpRight />
+                </a>
+              </div>
+            </div>
+
+            <div className="sources-grid" role="list">
+              {catalogSources.map((source, index) => (
+                <div
+                  className={`source-tile ${
+                    index === catalogSources.length - 1 ? "source-tile-wide" : ""
+                  }`}
+                  key={source.id}
+                  role="listitem"
+                >
+                  <div className="source-title">
+                    <h3>{source.region}</h3>
+                    <span className="source-meta" translate="no">
+                      {source.sources}
+                    </span>
+                  </div>
+                  <p>{source.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Compact Shelf of Telegram Apps & Other Niches -> /projects */}
+        <section className="section section-compact works-section" aria-labelledby="home-works-title">
+          <div className="container">
+            <div className="section-head">
+              <div className="section-head-copy">
+                <h2 id="home-works-title">Telegram-приложения и&nbsp;другие ниши</h2>
+                <p className="section-lead">
+                  Лишь часть моих публичных работ&nbsp;— остальные проекты работают под&nbsp;NDA.
+                </p>
+              </div>
+              <Link className="text-action" href="/projects">
+                <span>Все проекты</span>
+                <ArrowUpRight />
+              </Link>
+            </div>
+
+            <div className="phone-shelf">
+              {telegramApps.map((app) => (
+                <a
+                  key={app.id}
+                  className="phone-card phone-card-link"
+                  href={app.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-metrica-goal="product_telegram_open"
+                >
+                  <div className="phone-bezel">
+                    <img
+                      src={app.image}
+                      alt={`Экран Telegram-приложения ${app.name}`}
+                      width={app.width}
+                      height={app.height}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="phone-card-meta">
+                    <span className="meta-niche">{app.niche}</span>
+                    <div className="case-title-row">
+                      <h3 translate="no">{app.name}</h3>
+                      <ArrowUpRight className="case-arrow" />
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            {brilsCase ? (
+              <a
+                className="niche-web-banner"
+                href={brilsCase.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="niche-web-thumb">
+                  <img
+                    src={brilsCase.image}
+                    alt={`Сайт ${brilsCase.name}`}
+                    width={brilsCase.width}
+                    height={brilsCase.height}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="niche-web-info">
+                  <span className="meta-niche">
+                    {brilsCase.niche} · {brilsCase.formatLabel}
+                  </span>
+                  <h3 translate="no">{brilsCase.name}</h3>
+                  <p>{brilsCase.summary}</p>
+                </div>
+                <span className="niche-web-cta">
+                  <span>Открыть сайт</span>
+                  <ArrowUpRight />
+                </span>
+              </a>
+            ) : null}
+          </div>
+        </section>
+
+        {/* 5. Reviews (with real voice review) */}
+        <Reviews />
+
+        {/* 6. Contact / Lead Form */}
+        <section id="contact" className="section section-compact contact-section" aria-labelledby="contact-title">
+          <div className="container contact-layout">
+            <div className="contact-copy">
+              <h2 id="contact-title">Обсудим ваш проект</h2>
+              <p className="section-lead">
+                Опишите задачу в&nbsp;паре строк&nbsp;— я посмотрю, отвечу лично
+                и&nbsp;предложу, как лучше запустить продукт или интеграцию.
+              </p>
+
+              <div className="contact-direct">
+                <div className="contact-group" aria-labelledby="contact-methods-title">
+                  <h3 className="contact-group-title" id="contact-methods-title">Связаться со мной</h3>
+                  <a className="direct-link" href={TELEGRAM_CONTACT} target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram: @koreakim88" data-metrica-goal="telegram_contact_open">
+                    <TelegramIcon />
+                    <span translate="no">@koreakim88</span>
+                    <ArrowUpRight />
+                  </a>
+                  <a className="direct-link" href={`tel:${CONTACT_PHONE}`} aria-label={`Мобильный телефон: ${CONTACT_PHONE_DISPLAY}`}>
+                    <span><small>Мобильный телефон · Корея</small>{CONTACT_PHONE_DISPLAY}</span>
+                    <ArrowUpRight />
+                  </a>
+                  <a className="direct-link direct-link-whatsapp" href={WHATSAPP_CONTACT} target="_blank" rel="noopener noreferrer" aria-label={`Написать в WhatsApp: ${WHATSAPP_NUMBER}`}>
+                    <WhatsAppIcon />
+                    <span>{WHATSAPP_NUMBER}</span>
+                    <ArrowUpRight />
+                  </a>
+                  <a className="direct-link" href={MAX_CONTACT} target="_blank" rel="noopener noreferrer" aria-label="Открыть профиль в MAX">
+                    <MaxIcon />
+                    <span>MAX</span>
+                    <ArrowUpRight />
+                  </a>
+                </div>
+
+                <div className="contact-group" aria-labelledby="social-links-title">
+                  <h3 className="contact-group-title" id="social-links-title">Мои соцсети</h3>
+                  <a className="direct-link" href={TELEGRAM_CHANNEL} target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram-канал KoreDigital">
+                    <TelegramIcon />
+                    <span translate="no">@koredigital</span>
+                    <ArrowUpRight />
+                  </a>
+                  <a className="direct-link" href={INSTAGRAM_CONTACT} target="_blank" rel="noopener noreferrer" aria-label="Instagram KoreDigital">
+                    <InstagramIcon />
+                    <span translate="no">@koredigital88</span>
+                    <ArrowUpRight />
+                  </a>
+                  <a className="direct-link" href={TIKTOK_CONTACT} target="_blank" rel="noopener noreferrer" aria-label="TikTok KoreDigital">
+                    <TikTokIcon />
+                    <span translate="no">@koredigital</span>
+                    <ArrowUpRight />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <LeadForm />
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
 }

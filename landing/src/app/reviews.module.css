@@ -1,0 +1,61 @@
+.section {
+  padding-block: clamp(48px, 8vw, 104px);
+  scroll-margin-top: 24px;
+}
+
+.section h2 {
+  margin: 0 0 28px;
+  font-size: clamp(30px, 4.3vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 1px solid #ffffff26;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1b2637, #111722 70%);
+}
+
+.card figcaption {
+  display: grid;
+  gap: 4px;
+}
+
+.card figcaption span, .voice p {
+  color: #b2bfd2;
+  font-size: 13px;
+}
+
+.card blockquote {
+  margin: 22px 0;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.4;
+}
+
+.voice {
+  margin-top: auto;
+}
+
+.voice p {
+  margin: 0 0 8px;
+}
+
+.voice audio {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+}
