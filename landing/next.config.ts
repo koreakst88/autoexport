@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import path from "node:path";
 const config: NextConfig = {
   output: "standalone",
+  experimental: { agentUpgrade: "security" },
   turbopack: { root: path.resolve(__dirname) },
   async redirects() {
     return [
