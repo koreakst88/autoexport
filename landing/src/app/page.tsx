@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  kimGlowShop,
   automotiveProducts,
   automotiveWebCases,
   catalogSources,
@@ -37,7 +38,7 @@ export default function Home() {
                 Разрабатываю сайты, Telegram-приложения и&nbsp;цифровые продукты
               </h1>
               <p className="hero-lead">
-                Делаю коммерческие сайты, Telegram-приложения и&nbsp;развиваю
+                Делаю интернет-магазины, сайты и Telegram-приложения. Развиваю
                 собственные продукты. Для&nbsp;автобизнеса подключаю зарубежные
                 каталоги даже к&nbsp;уже работающим сайтам.
               </p>
@@ -54,7 +55,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hero-showcase" aria-label="Примеры реализованных проектов">
+            <a className="hero-showcase" href={kimGlowShop.href} target="_blank" rel="noopener noreferrer" aria-label="Открыть интернет-магазин KimGlowShop">
               <div className="hero-browser">
                 <div className="browser-bar" aria-hidden="true">
                   <span className="browser-dots">
@@ -63,28 +64,32 @@ export default function Home() {
                     <i />
                   </span>
                   <span className="browser-url" translate="no">
-                    chestnyprigon.com
+                    {kimGlowShop.domain}
                   </span>
                 </div>
                 <img
-                  src="/work/chestnyprigon.png"
-                  alt="Проект — сайт Честный пригон"
+                  src={kimGlowShop.image}
+                  alt="Интернет-магазин KimGlowShop"
                   width={1440}
                   height={900}
                   fetchPriority="high"
                 />
               </div>
 
+              <div className="hero-feature-name">
+                <strong translate="no">KimGlowShop</strong>
+                <span>Интернет-магазин <ArrowUpRight /></span>
+              </div>
               <div className="hero-phone">
                 <img
-                  src="/mockups/telegram-clean/autoexport-radar.png"
-                  alt="Telegram-приложение AutoExport Radar"
-                  width={354}
-                  height={711}
+                  src="/work/kimglowshop-mobile.jpg"
+                  alt="Мобильная версия KimGlowShop"
+                  width={780}
+                  height={1568}
                   fetchPriority="high"
                 />
               </div>
-            </div>
+            </a>
           </div>
         </section>
 

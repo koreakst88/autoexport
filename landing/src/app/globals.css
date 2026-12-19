@@ -420,6 +420,25 @@ label {
   border-radius: 20px;
 }
 
+.hero-feature-name {
+  display: grid;
+  margin-top: 18px;
+  gap: 3px;
+  font-size: 18px;
+}
+
+.hero-feature-name span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.hero-showcase:hover .hero-feature-name strong {
+  color: var(--accent);
+}
+
 .hero-browser {
   width: 92%;
   border-radius: 12px;

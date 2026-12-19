@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  kimGlowShop,
   automotiveProducts,
   automotiveWebCases,
   nicheProjects,
@@ -35,6 +36,7 @@ interface UnifiedTelegram {
 }
 
 const allWebProjects: readonly UnifiedWeb[] = [
+  kimGlowShop,
   ...automotiveWebCases.map((c) => ({
     id: c.id,
     name: c.name,

@@ -182,6 +182,18 @@ export const catalogSources: readonly CatalogSource[] = [
   },
 ];
 
+export const kimGlowShop = {
+  id: "kimglowshop",
+  name: "KimGlowShop",
+  niche: "Интернет-магазин · Товары из Кореи",
+  domain: "kimglowshop.com",
+  href: "https://kimglowshop.com",
+  image: "/work/kimglowshop.png",
+  width: 1440,
+  height: 900,
+  summary: "Интернет-магазин корейской косметики, витаминов и товаров для дома. Покупатели выбирают товары по брендам и категориям, сохраняют избранное и собирают корзину. Цены указаны в тенге.",
+};
+
 export const nicheProjects: readonly NicheProject[] = [
   {
     id: "brils",
