@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Golos_Text, JetBrains_Mono } from "next/font/google";
+import { Golos_Text } from "next/font/google";
 import Metrica from "./metrica";
 import "./globals.css";
 
@@ -7,13 +7,6 @@ const golos = Golos_Text({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -62,7 +55,7 @@ export default function Layout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru" className={`${golos.variable} ${jetbrainsMono.variable}`}>
+    <html lang="ru" className={golos.variable}>
       <body>
         <a className="skip-link" href="#main-content">
           Перейти к содержанию
