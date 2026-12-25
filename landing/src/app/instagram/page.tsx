@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { openInstagramSession, INSTAGRAM_SESSION_COOKIE } from "../../lib/instagram-session";
 import styles from "./instagram.module.css";
+import { PublishForm } from "./publish-form";
 
 export const dynamic = "force-dynamic";
 
@@ -132,6 +133,8 @@ export default async function InstagramPage({
         </section>
         {insightsError && <p className={styles.notice}>Meta пока не вернула метрики Insights для этого аккаунта. Проверь, что Instagram Insights доступны для выбранного профессионального аккаунта.</p>}
         {!insightsError && insights.length < insightMetrics.length && <p className={styles.notice}>Часть показателей пока недоступна через Meta для этого аккаунта. Доступные значения загружены; недоступные отмечены «—».</p>}
+
+        <PublishForm />
 
         <section className={styles.content}>
           <div className={styles.sectionHeading}>

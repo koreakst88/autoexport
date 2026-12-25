@@ -28,6 +28,16 @@
 .sectionHeading h2 { margin: 7px 0 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.04em; }
 .sectionHeading span { color: #758078; font-size: 13px; }
 .notice { padding: 16px 18px; color: #617065; background: white; border: 1px solid #e2e6df; border-radius: 12px; line-height: 1.55; }
+.publisher { margin-top: 30px; padding: 24px; background: #fff; border: 1px solid #e2e6df; border-radius: 14px; }
+.publisher h2 { margin: 8px 0; font-size: 24px; letter-spacing: -.03em; }
+.publisher > p { color: #69746b; font-size: 14px; line-height: 1.5; }
+.publishForm { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; margin-top: 18px; }
+.publishForm label { display: grid; gap: 7px; color: #566359; font-size: 13px; font-weight: 700; }
+.publishForm label:nth-child(3) { grid-column: 1 / -1; }
+.publishForm input, .publishForm select, .publishForm textarea { width: 100%; padding: 12px; color: #17201c; background: #fbfcfa; border: 1px solid #dce2dc; border-radius: 9px; font: inherit; font-size: 14px; }
+.publishForm textarea { resize: vertical; }
+.publishForm .primary { justify-self: start; margin-top: 0; }
+.publishForm button:disabled { cursor: wait; opacity: .65; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .post { overflow: hidden; background: white; border: 1px solid #e2e6df; border-radius: 14px; }
 .post img, .noImage { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #e8ece7; }
@@ -44,6 +54,8 @@
   .stats { grid-template-columns: repeat(2, 1fr); }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .postBody { padding: 11px; }
+  .publishForm { grid-template-columns: 1fr; }
+  .publishForm label:nth-child(3) { grid-column: auto; }
 }
 
 @media (max-width: 440px) {
