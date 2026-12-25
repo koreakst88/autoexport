@@ -4,6 +4,7 @@ import { publishInstagramMedia } from "../../../../lib/instagram-publish";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const SITE_ORIGIN = "https://koredigital.co.kr";
 

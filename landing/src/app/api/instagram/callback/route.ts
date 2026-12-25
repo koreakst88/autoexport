@@ -102,23 +102,52 @@ export async function GET(request: Request) {
 
     let pageId: string | undefined;
     let pageAccessToken: string | undefined;
+    let assignedPageCount = 0;
+    let managedPageCount = 0;
     try {
-      const pagesUrl = new URL(`https://graph.facebook.com/${GRAPH_VERSION}/me/accounts`);
-      pagesUrl.searchParams.set("fields", "id,access_token,instagram_business_account{id,username},connected_instagram_account{id,username}");
-      pagesUrl.searchParams.set("access_token", tokenData.access_token);
-      const pagesResponse = await fetch(pagesUrl, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
-      const pagesData = (await pagesResponse.json()) as PageAccountsResponse;
-      const linkedPage = pagesData.data?.find((page) =>
+      const assignedPagesUrl = new URL(`https://graph.facebook.com/${GRAPH_VERSION}/me/assigned_pages`);
+      assignedPagesUrl.searchParams.set("fields", "id,access_token,instagram_business_account{id,username},connected_instagram_account{id,username}");
+      assignedPagesUrl.searchParams.set("access_token", tokenData.access_token);
+      const assignedPagesResponse = await fetch(assignedPagesUrl, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
+      const assignedPages = (await assignedPagesResponse.json()) as PageAccountsResponse;
+      assignedPageCount = assignedPages.data?.length ?? 0;
+      const isLinked = (page: NonNullable<PageAccountsResponse["data"]>[number]) =>
         page.instagram_business_account?.id === account.id || page.connected_instagram_account?.id === account.id ||
-        page.instagram_business_account?.username?.toLowerCase() === "koredigital88" || page.connected_instagram_account?.username?.toLowerCase() === "koredigital88",
-      );
-      if (linkedPage?.id && linkedPage.access_token) {
-        pageId = linkedPage.id;
-        pageAccessToken = linkedPage.access_token;
+        page.instagram_business_account?.username?.toLowerCase() === "koredigital88" || page.connected_instagram_account?.username?.toLowerCase() === "koredigital88";
+      const assignedPage = assignedPages.data?.find(isLinked);
+      if (assignedPage?.id) {
+        pageId = assignedPage.id;
+        pageAccessToken = assignedPage.access_token;
+        if (!pageAccessToken) {
+          const pageUrl = new URL(`https://graph.facebook.com/${GRAPH_VERSION}/${assignedPage.id}`);
+          pageUrl.searchParams.set("fields", "id,access_token");
+          pageUrl.searchParams.set("access_token", tokenData.access_token);
+          const pageResponse = await fetch(pageUrl, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
+          const pageData = (await pageResponse.json()) as { id?: string; access_token?: string };
+          if (pageResponse.ok && pageData.id === assignedPage.id) pageAccessToken = pageData.access_token;
+        }
+      }
+      if (!pageId || !pageAccessToken) {
+        const pagesUrl = new URL(`https://graph.facebook.com/${GRAPH_VERSION}/me/accounts`);
+        pagesUrl.searchParams.set("fields", "id,access_token,instagram_business_account{id,username},connected_instagram_account{id,username}");
+        pagesUrl.searchParams.set("access_token", tokenData.access_token);
+        const pagesResponse = await fetch(pagesUrl, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
+        const pagesData = (await pagesResponse.json()) as PageAccountsResponse;
+        managedPageCount = pagesData.data?.length ?? 0;
+        const linkedPage = pagesData.data?.find(isLinked);
+        if (linkedPage?.id && linkedPage.access_token) {
+          pageId = linkedPage.id;
+          pageAccessToken = linkedPage.access_token;
+        }
       }
     } catch {
       // Keep basic Instagram access; Direct reports that Page access needs reauthorization.
     }
+    console.info("Instagram Page access probe", {
+      assignedPageCount,
+      managedPageCount,
+      pageTokenAttached: Boolean(pageId && pageAccessToken),
+    });
 
     const expiresIn = Math.max(60, Math.min(tokenData.expires_in ?? 86_400, 30 * 24 * 60 * 60));
     const session = sealInstagramSession({
