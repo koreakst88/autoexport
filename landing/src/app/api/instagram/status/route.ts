@@ -6,7 +6,7 @@ type InstagramProfileResponse = {
   username?: string;
   account_type?: string;
   media_count?: number;
-  error?: { code?: number };
+  error?: { code?: number; error_subcode?: number };
 };
 
 export async function GET() {
@@ -31,7 +31,12 @@ export async function GET() {
 
     if (!response.ok || !data.username) {
       return Response.json(
-        { connected: false, error: "instagram_api_rejected_token", code: data.error?.code ?? null },
+        {
+          connected: false,
+          error: "instagram_api_rejected_token",
+          code: data.error?.code ?? null,
+          subcode: data.error?.error_subcode ?? null,
+        },
         { status: 502, headers: { "cache-control": "no-store" } },
       );
     }
