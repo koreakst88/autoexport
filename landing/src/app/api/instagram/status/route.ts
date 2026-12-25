@@ -2,10 +2,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 type InstagramProfileResponse = {
-  user_id?: string;
-  username?: string;
-  account_type?: string;
-  media_count?: number;
+  data?: Array<{ id?: string; username?: string }>;
   error?: { code?: number; error_subcode?: number };
 };
 
@@ -18,8 +15,8 @@ export async function GET() {
     );
   }
 
-  const url = new URL("https://graph.instagram.com/v27.0/me");
-  url.searchParams.set("fields", "user_id,username,account_type,media_count");
+  const url = new URL("https://graph.facebook.com/v27.0/me/assigned_instagram_accounts");
+  url.searchParams.set("fields", "id,username");
   url.searchParams.set("access_token", accessToken);
 
   try {
@@ -29,7 +26,7 @@ export async function GET() {
     });
     const data = (await response.json()) as InstagramProfileResponse;
 
-    if (!response.ok || !data.username) {
+    if (!response.ok || !Array.isArray(data.data)) {
       return Response.json(
         {
           connected: false,
@@ -41,13 +38,24 @@ export async function GET() {
       );
     }
 
+    const account = data.data.find((item) => item.username?.toLowerCase() === "koredigital88");
+    if (!account?.id) {
+      return Response.json(
+        {
+          connected: false,
+          error: "instagram_account_not_assigned",
+          assigned_account_count: data.data.length,
+        },
+        { status: 404, headers: { "cache-control": "no-store" } },
+      );
+    }
+
     return Response.json(
       {
         connected: true,
-        username: data.username,
-        account_type: data.account_type ?? null,
-        media_count: data.media_count ?? null,
-        user_id_present: Boolean(data.user_id),
+        username: account.username,
+        account_id_present: true,
+        assigned_account_count: data.data.length,
       },
       { headers: { "cache-control": "no-store" } },
     );
