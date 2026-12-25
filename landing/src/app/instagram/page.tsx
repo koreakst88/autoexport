@@ -3,6 +3,7 @@ import { openInstagramSession, INSTAGRAM_SESSION_COOKIE } from "../../lib/instag
 import styles from "./instagram.module.css";
 import { PublishForm } from "./publish-form";
 import { CommentManager } from "./comment-manager";
+import { DirectInbox } from "./direct-inbox";
 
 export const dynamic = "force-dynamic";
 
@@ -136,6 +137,7 @@ export default async function InstagramPage({
         {!insightsError && insights.length < insightMetrics.length && <p className={styles.notice}>Часть показателей пока недоступна через Meta для этого аккаунта. Доступные значения загружены; недоступные отмечены «—».</p>}
 
         <PublishForm />
+        <DirectInbox enabled={Boolean(session.pageId && session.pageAccessToken)} ownAccountId={session.accountId} />
 
         <section className={styles.content}>
           <div className={styles.sectionHeading}>

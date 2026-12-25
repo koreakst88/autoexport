@@ -23,6 +23,14 @@ type AccountsResponse = {
   data?: Array<{ id?: string; username?: string }>;
   error?: { code?: number };
 };
+type PageAccountsResponse = {
+  data?: Array<{
+    id?: string;
+    access_token?: string;
+    instagram_business_account?: { id?: string; username?: string };
+    connected_instagram_account?: { id?: string; username?: string };
+  }>;
+};
 
 function pageRedirect(result: string) {
   return new Response(null, {
@@ -92,11 +100,32 @@ export async function GET(request: Request) {
       return response;
     }
 
+    let pageId: string | undefined;
+    let pageAccessToken: string | undefined;
+    try {
+      const pagesUrl = new URL(`https://graph.facebook.com/${GRAPH_VERSION}/me/accounts`);
+      pagesUrl.searchParams.set("fields", "id,access_token,instagram_business_account{id,username},connected_instagram_account{id,username}");
+      pagesUrl.searchParams.set("access_token", tokenData.access_token);
+      const pagesResponse = await fetch(pagesUrl, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
+      const pagesData = (await pagesResponse.json()) as PageAccountsResponse;
+      const linkedPage = pagesData.data?.find((page) =>
+        page.instagram_business_account?.id === account.id || page.connected_instagram_account?.id === account.id ||
+        page.instagram_business_account?.username?.toLowerCase() === "koredigital88" || page.connected_instagram_account?.username?.toLowerCase() === "koredigital88",
+      );
+      if (linkedPage?.id && linkedPage.access_token) {
+        pageId = linkedPage.id;
+        pageAccessToken = linkedPage.access_token;
+      }
+    } catch {
+      // Keep basic Instagram access; Direct reports that Page access needs reauthorization.
+    }
+
     const expiresIn = Math.max(60, Math.min(tokenData.expires_in ?? 86_400, 30 * 24 * 60 * 60));
     const session = sealInstagramSession({
       accessToken: tokenData.access_token,
       accountId: account.id,
       username: account.username,
+      ...(pageId && pageAccessToken ? { pageId, pageAccessToken } : {}),
       expiresAt: Date.now() + expiresIn * 1000,
     });
     const response = pageRedirect("connected=1");

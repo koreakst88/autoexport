@@ -7,6 +7,8 @@ export type InstagramSession = {
   accessToken: string;
   accountId: string;
   username: string;
+  pageId?: string;
+  pageAccessToken?: string;
   expiresAt: number;
 };
 
