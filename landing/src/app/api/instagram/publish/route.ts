@@ -59,19 +59,25 @@ export async function POST(request: Request) {
     return Response.json({ error: "Ссылка должна быть публичной HTTPS-ссылкой без логина и пароля." }, { status: 400 });
   }
   if (caption.length > 2200) return Response.json({ error: "Подпись Instagram ограничена 2200 символами." }, { status: 400 });
-  if (kind !== "image" && kind !== "reel") return Response.json({ error: "Выбери фото или Reel." }, { status: 400 });
+  if (!["image", "reel", "story-image", "story-video"].includes(kind)) return Response.json({ error: "Выбери фото, Reel или Story." }, { status: 400 });
 
   try {
     const containerParams: Record<string, string> = { caption };
     if (kind === "image") containerParams.image_url = mediaUrl;
-    else {
+    else if (kind === "story-image") {
+      containerParams.media_type = "STORIES";
+      containerParams.image_url = mediaUrl;
+    } else if (kind === "story-video") {
+      containerParams.media_type = "STORIES";
+      containerParams.video_url = mediaUrl;
+    } else {
       containerParams.media_type = "REELS";
       containerParams.video_url = mediaUrl;
       containerParams.share_to_feed = "true";
     }
 
     const creationId = await postMeta(`${session.accountId}/media`, session.accessToken, containerParams);
-    if (kind === "reel") {
+    if (kind === "reel" || kind === "story-video") {
       let ready = false;
       for (let attempt = 0; attempt < 12; attempt += 1) {
         await new Promise((resolve) => setTimeout(resolve, 2500));

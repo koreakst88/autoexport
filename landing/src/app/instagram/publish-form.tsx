@@ -11,7 +11,8 @@ export function PublishForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
-    const kind = values.get("kind") === "reel" ? "Reel" : "фото";
+    const selectedKind = String(values.get("kind") ?? "image");
+    const kind = ({ image: "фото", reel: "Reel", "story-image": "Story с фото", "story-video": "Story с видео" } as Record<string, string>)[selectedKind] || "публикацию";
     if (!window.confirm(`Опубликовать ${kind} в Instagram @koredigital88 сейчас?`)) return;
 
     setBusy(true);
@@ -40,6 +41,8 @@ export function PublishForm() {
           <select name="kind" defaultValue="image">
             <option value="image">Фото в ленту</option>
             <option value="reel">Reel (MP4)</option>
+            <option value="story-image">Story с фото (JPEG)</option>
+            <option value="story-video">Story с видео (MP4)</option>
           </select>
         </label>
         <label>Публичная ссылка на файл

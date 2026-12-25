@@ -61,3 +61,18 @@
 @media (max-width: 440px) {
   .grid { grid-template-columns: 1fr; }
 }
+.commentManager { margin-top: 14px; }
+.commentToggle, .commentActions button, .replyForm button { border: 1px solid #d8ded6; background: #fff; color: #26332d; border-radius: 9px; padding: 8px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+.commentToggle:hover, .commentActions button:hover, .replyForm button:hover { background: #f5f7f3; }
+.commentsPanel { margin-top: 10px; border: 1px solid #e3e8df; border-radius: 12px; padding: 12px; background: #fbfcfa; }
+.comment { padding: 12px 0; border-bottom: 1px solid #e8ece5; }
+.comment:last-child { border-bottom: 0; }
+.commentHeader { display: flex; justify-content: space-between; gap: 12px; color: #58665d; font-size: 12px; }
+.commentHeader strong { color: #26332d; }
+.comment p { color: #26332d; font-size: 14px; line-height: 1.5; margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.commentActions { display: flex; gap: 8px; }
+.commentActions button { padding: 5px 9px; font-size: 12px; }
+.replyForm { display: flex; gap: 8px; margin-top: 9px; }
+.replyForm input { flex: 1; min-width: 0; border: 1px solid #d8ded6; border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 13px; }
+.commentHint, .commentError { font-size: 13px; margin: 4px 0; }
+.commentError { color: #a33c38; }

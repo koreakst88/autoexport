@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { openInstagramSession, INSTAGRAM_SESSION_COOKIE } from "../../lib/instagram-session";
 import styles from "./instagram.module.css";
 import { PublishForm } from "./publish-form";
+import { CommentManager } from "./comment-manager";
 
 export const dynamic = "force-dynamic";
 
@@ -156,6 +157,7 @@ export default async function InstagramPage({
                       <div className={styles.postMeta}>{item.media_type ?? "POST"} · {item.timestamp ? new Date(item.timestamp).toLocaleDateString("ru-RU") : ""}</div>
                       <p>{item.caption || "Без подписи"}</p>
                       <div className={styles.engagement}>♥ {number(item.like_count)} <span>·</span> Комментарии {number(item.comments_count)}</div>
+                      <CommentManager mediaId={item.id} />
                       {item.permalink && <a href={item.permalink} target="_blank" rel="noreferrer">Открыть в Instagram ↗</a>}
                     </div>
                   </article>
