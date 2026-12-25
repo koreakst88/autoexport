@@ -14,7 +14,11 @@ const APP_ID = "1904711864050420";
 const REDIRECT_URI = "https://koredigital.co.kr/api/instagram/callback";
 const GRAPH_VERSION = "v27.0";
 
-type TokenResponse = { access_token?: string; expires_in?: number; error?: { code?: number } };
+type TokenResponse = {
+  access_token?: string;
+  expires_in?: number;
+  error?: { code?: number; error_subcode?: number; type?: string; message?: string };
+};
 type AccountsResponse = {
   data?: Array<{ id?: string; username?: string }>;
   error?: { code?: number };
@@ -63,6 +67,13 @@ export async function GET(request: Request) {
     const tokenResponse = await fetch(tokenUrl, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
     const tokenData = (await tokenResponse.json()) as TokenResponse;
     if (!tokenResponse.ok || !tokenData.access_token) {
+      console.error("Instagram OAuth token exchange failed", {
+        httpStatus: tokenResponse.status,
+        code: tokenData.error?.code ?? null,
+        subcode: tokenData.error?.error_subcode ?? null,
+        type: tokenData.error?.type ?? null,
+        message: tokenData.error?.message?.slice(0, 240) ?? null,
+      });
       const response = pageRedirect(`error=token_exchange_failed&code=${tokenData.error?.code ?? "unknown"}`);
       response.headers.append("set-cookie", stateCookie);
       return response;

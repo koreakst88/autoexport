@@ -31,11 +31,11 @@ async function graphGet<T>(path: string, token: string, params: Record<string, s
   return body.data;
 }
 
-function errorMessage(code?: string) {
+function errorMessage(code?: string, apiCode?: string) {
   switch (code) {
     case "authorization_cancelled": return "Вход отменён. Можно начать снова.";
     case "invalid_authorization_state": return "Сеанс входа истёк или не совпал. Начни вход заново.";
-    case "token_exchange_failed": return "Meta не завершила вход. Проверь разрешения конфигурации и попробуй ещё раз.";
+    case "token_exchange_failed": return `Meta не завершила обмен кода авторизации${apiCode ? ` (ошибка ${apiCode})` : ""}. Проверяю точную причину.`;
     case "account_not_shared": return "В Meta выбери бизнес-портфель и аккаунт koredigital88, затем подтверди доступ.";
     case "server_not_configured": return "На сервере не задан секрет приложения Meta.";
     case "connection_failed": return "Не удалось связаться с Meta. Попробуй ещё раз.";
@@ -50,12 +50,12 @@ function number(value?: number) {
 export default async function InstagramPage({
   searchParams,
 }: {
-  searchParams?: Promise<{ connected?: string; error?: string }>;
+  searchParams?: Promise<{ connected?: string; error?: string; code?: string }>;
 }) {
   const params = await searchParams;
   const sessionValue = (await cookies()).get(INSTAGRAM_SESSION_COOKIE)?.value;
   const session = openInstagramSession(sessionValue);
-  const error = errorMessage(params?.error);
+  const error = errorMessage(params?.error, params?.code);
 
   if (!session) {
     return (

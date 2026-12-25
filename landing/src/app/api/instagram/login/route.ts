@@ -15,6 +15,7 @@ export async function GET() {
   loginUrl.searchParams.set("config_id", CONFIG_ID);
   loginUrl.searchParams.set("redirect_uri", REDIRECT_URI);
   loginUrl.searchParams.set("response_type", "code");
+  loginUrl.searchParams.set("override_default_response_type", "true");
   loginUrl.searchParams.set("display", "popup");
   loginUrl.searchParams.set("prompt", "login");
   loginUrl.searchParams.set("state", state);
