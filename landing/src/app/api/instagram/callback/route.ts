@@ -1,14 +1,99 @@
+import { cookies } from "next/headers";
+import {
+  clearCookie,
+  INSTAGRAM_SESSION_COOKIE,
+  INSTAGRAM_STATE_COOKIE,
+  sealInstagramSession,
+  setCookie,
+} from "../../../../lib/instagram-session";
+
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+const APP_ID = "1904711864050420";
+const REDIRECT_URI = "https://koredigital.co.kr/api/instagram/callback";
+const GRAPH_VERSION = "v27.0";
+
+type TokenResponse = { access_token?: string; expires_in?: number; error?: { code?: number } };
+type AccountsResponse = {
+  data?: Array<{ id?: string; username?: string }>;
+  error?: { code?: number };
+};
+
+function pageRedirect(result: string) {
+  return new Response(null, {
+    status: 303,
+    headers: { location: `https://koredigital.co.kr/instagram?${result}`, "cache-control": "no-store" },
+  });
+}
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const error = url.searchParams.get("error_description") ?? url.searchParams.get("error");
   const code = url.searchParams.get("code");
-  const title = error ? "Подключение Instagram не завершено" : code ? "Instagram вернул код авторизации" : "Адрес возврата Instagram работает";
-  const detail = error
-    ? "Meta вернула отказ или ошибку. Вернитесь в приложение и проверьте разрешения."
-    : code
-      ? "Код авторизации получен. Для завершения подключения его должен безопасно обработать сервер приложения."
-      : "Этот адрес доступен. Для входа через Meta используйте его как URL переадресации.";
-  return new Response(`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><body style="font:16px system-ui;max-width:42rem;margin:4rem auto;padding:0 1rem"><h1>${title}</h1><p>${detail}</p><p><a href="https://koredigital.co.kr">Вернуться на KoreDigital</a></p></body></html>`, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+  const state = url.searchParams.get("state");
+  const error = url.searchParams.get("error");
+  const cookieStore = await cookies();
+  const expectedState = cookieStore.get(INSTAGRAM_STATE_COOKIE)?.value;
+  const stateCookie = clearCookie(INSTAGRAM_STATE_COOKIE);
+
+  if (error) {
+    const response = pageRedirect("error=authorization_cancelled");
+    response.headers.append("set-cookie", stateCookie);
+    return response;
+  }
+  if (!code || !state || !expectedState || state !== expectedState) {
+    const response = pageRedirect("error=invalid_authorization_state");
+    response.headers.append("set-cookie", stateCookie);
+    return response;
+  }
+
+  const appSecret = process.env.INSTAGRAM_APP_SECRET;
+  if (!appSecret) {
+    const response = pageRedirect("error=server_not_configured");
+    response.headers.append("set-cookie", stateCookie);
+    return response;
+  }
+
+  try {
+    const tokenUrl = new URL(`https://graph.facebook.com/${GRAPH_VERSION}/oauth/access_token`);
+    tokenUrl.searchParams.set("client_id", APP_ID);
+    tokenUrl.searchParams.set("client_secret", appSecret);
+    tokenUrl.searchParams.set("code", code);
+
+    const tokenResponse = await fetch(tokenUrl, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
+    const tokenData = (await tokenResponse.json()) as TokenResponse;
+    if (!tokenResponse.ok || !tokenData.access_token) {
+      const response = pageRedirect(`error=token_exchange_failed&code=${tokenData.error?.code ?? "unknown"}`);
+      response.headers.append("set-cookie", stateCookie);
+      return response;
+    }
+
+    const accountsUrl = new URL(`https://graph.facebook.com/${GRAPH_VERSION}/me/assigned_instagram_accounts`);
+    accountsUrl.searchParams.set("fields", "id,username");
+    accountsUrl.searchParams.set("access_token", tokenData.access_token);
+    const accountsResponse = await fetch(accountsUrl, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
+    const accountsData = (await accountsResponse.json()) as AccountsResponse;
+    const account = accountsData.data?.find((item) => item.username?.toLowerCase() === "koredigital88");
+    if (!accountsResponse.ok || !account?.id || !account.username) {
+      const response = pageRedirect("error=account_not_shared");
+      response.headers.append("set-cookie", stateCookie);
+      return response;
+    }
+
+    const expiresIn = Math.max(60, Math.min(tokenData.expires_in ?? 86_400, 30 * 24 * 60 * 60));
+    const session = sealInstagramSession({
+      accessToken: tokenData.access_token,
+      accountId: account.id,
+      username: account.username,
+      expiresAt: Date.now() + expiresIn * 1000,
+    });
+    const response = pageRedirect("connected=1");
+    response.headers.append("set-cookie", setCookie(INSTAGRAM_SESSION_COOKIE, session, expiresIn));
+    response.headers.append("set-cookie", stateCookie);
+    return response;
+  } catch {
+    const response = pageRedirect("error=connection_failed");
+    response.headers.append("set-cookie", stateCookie);
+    return response;
+  }
 }
