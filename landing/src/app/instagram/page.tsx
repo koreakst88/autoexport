@@ -130,7 +130,8 @@ export default async function InstagramPage({
             </article>
           ))}
         </section>
-        {insightsError && <p className={styles.notice}>Meta не вернула часть метрик. Проверь разрешение Instagram Insights и доступ приложения.</p>}
+        {insightsError && <p className={styles.notice}>Meta пока не вернула метрики Insights для этого аккаунта. Проверь, что Instagram Insights доступны для выбранного профессионального аккаунта.</p>}
+        {!insightsError && insights.length < insightMetrics.length && <p className={styles.notice}>Часть показателей пока недоступна через Meta для этого аккаунта. Доступные значения загружены; недоступные отмечены «—».</p>}
 
         <section className={styles.content}>
           <div className={styles.sectionHeading}>
