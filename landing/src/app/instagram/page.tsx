@@ -86,14 +86,23 @@ export default async function InstagramPage({
   } catch {
     mediaError = true;
   }
-  try {
-    insights = (await graphGet<Insight[]>(`${session.accountId}/insights`, session.accessToken, {
-      metric: "reach,profile_views,accounts_engaged,total_interactions",
-      period: "day",
-    })) ?? [];
-  } catch {
-    insightsError = true;
-  }
+  const insightMetrics = ["reach", "profile_views", "accounts_engaged", "total_interactions"];
+  const insightResults = await Promise.all(insightMetrics.map(async (metric) => {
+    try {
+      return (await graphGet<Insight[]>(`${session.accountId}/insights`, session.accessToken, {
+        metric,
+        period: "day",
+      })) ?? [];
+    } catch (error) {
+      console.warn("Instagram insight metric unavailable", {
+        metric,
+        error: error instanceof Error ? error.message : "unknown_error",
+      });
+      return [];
+    }
+  }));
+  insights = insightResults.flat();
+  insightsError = insights.length === 0;
 
   return (
     <main className={styles.page}>
