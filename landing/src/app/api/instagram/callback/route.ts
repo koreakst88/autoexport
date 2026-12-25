@@ -63,6 +63,7 @@ export async function GET(request: Request) {
     tokenUrl.searchParams.set("client_id", APP_ID);
     tokenUrl.searchParams.set("client_secret", appSecret);
     tokenUrl.searchParams.set("code", code);
+    tokenUrl.searchParams.set("redirect_uri", REDIRECT_URI);
 
     const tokenResponse = await fetch(tokenUrl, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
     const tokenData = (await tokenResponse.json()) as TokenResponse;
