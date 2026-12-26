@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://koredigital.co.kr"),
   title: "KoreDigital — Евгений Ким, разработчик сайтов и Telegram-приложений",
   description:
-    "Евгений Ким (KoreDigital): разрабатываю коммерческие сайты, Telegram-приложения и собственные цифровые продукты. Подключаю зарубежные автокаталоги к готовым сайтам.",
+    "Евгений Ким (KoreDigital): разрабатываю сайты, Telegram-приложения и цифровые продукты. Интегрирую каталоги авто из Кореи, Китая и Европы в действующие сайты.",
   alternates: { canonical: "/" },
   icons: { icon: "/icon.svg" },
   robots: { index: true, follow: true },
@@ -32,22 +32,13 @@ export const metadata: Metadata = {
     siteName: "KoreDigital",
     title: "KoreDigital — Евгений Ким, разработчик сайтов и Telegram-приложений",
     description:
-      "Разрабатываю сайты, Telegram-приложения, собственные цифровые продукты и подключаю зарубежные автокаталоги к готовым сайтам.",
-    images: [
-      {
-        url: "/work/chestnyprigon.png",
-        width: 1440,
-        height: 900,
-        alt: "KoreDigital — сайты, Telegram-приложения и цифровые продукты Евгения Кима",
-      },
-    ],
+      "Разрабатываю сайты, Telegram-приложения и цифровые продукты. Подключаю каталоги автомобилей из Кореи, Китая и Европы к действующим сайтам.",
   },
   twitter: {
     card: "summary_large_image",
     title: "KoreDigital — Евгений Ким, разработчик сайтов и Telegram-приложений",
     description:
-      "Разрабатываю сайты, Telegram-приложения, собственные цифровые продукты и подключаю зарубежные автокаталоги к готовым сайтам.",
-    images: ["/work/chestnyprigon.png"],
+      "Разрабатываю сайты, Telegram-приложения и цифровые продукты. Подключаю каталоги автомобилей из Кореи, Китая и Европы к действующим сайтам.",
   },
 };
 

@@ -4,13 +4,21 @@ import styles from "./guide.module.css";
 export const metadata: Metadata = {
   title: "Бесплатный гайд: Instagram и Facebook Ads в ChatGPT — KoreDigital",
   description:
-    "Пошаговая инструкция для подключения Instagram и Meta Ads к ChatGPT на своём компьютере. Бесплатный PDF, ответы на вопросы и переход в Direct.",
+    "Пошаговый гайд от Евгения Кима: как подключить Instagram и Meta Ads к ChatGPT. Бесплатный PDF, браузерная версия и архив с файлами для настройки.",
   alternates: { canonical: "/guide" },
   openGraph: {
-    title: "Как подключить Instagram и Meta Ads к ChatGPT",
-    description: "Бесплатный гайд от Евгения Кима, KoreDigital.",
+    title: "Instagram и Meta Ads в ChatGPT — бесплатный гайд от KoreDigital",
+    description:
+      "Пошаговая инструкция, PDF и архив с файлами настройки от Евгения Кима.",
     url: "https://koredigital.co.kr/guide",
     type: "article",
+    siteName: "KoreDigital",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Instagram и Meta Ads в ChatGPT — бесплатный гайд от KoreDigital",
+    description:
+      "Пошаговая инструкция, PDF и архив с файлами настройки от Евгения Кима.",
   },
 };
 
